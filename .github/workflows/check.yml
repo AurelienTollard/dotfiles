@@ -32,8 +32,11 @@ jobs:
       - name: Free disk space
         run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache
       # home.username/homeDirectory are fixed, so activate as that user.
+      # The runner image pins XDG_CONFIG_HOME=/home/runner/.config in
+      # /etc/environment, which pam_env applies to `sudo -i` sessions too.
       - name: Create user and copy this checkout
         run: |
+          sudo sed -i '/^XDG_CONFIG_HOME=/d' /etc/environment
           sudo useradd --create-home --shell /bin/bash aurelient
           sudo cp -r "$GITHUB_WORKSPACE" /home/aurelient/nixos-config
           sudo chown -R aurelient: /home/aurelient/nixos-config
