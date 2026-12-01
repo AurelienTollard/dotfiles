@@ -1,5 +1,4 @@
-# Work laptop: non-NixOS Linux, standalone home-manager.
-#   home-manager switch --flake ~/nixos-config#aurelient@work   (alias: hms)
+# Work laptop: non-NixOS Linux desktop, standalone home-manager (see ./standalone.nix).
 { pkgs, ... }:
 {
   imports = [ ../../modules/home/apps ];
@@ -11,10 +10,4 @@
     docker
     papirus-icon-theme
   ];
-
-  programs.home-manager.enable = true;
-  programs.fish.shellAliases.hms = "home-manager switch --flake ~/nixos-config#aurelient@work -b bak";
-
-  # Integrate with the host distro (XDG dirs, desktop entries, locales).
-  targets.genericLinux.enable = true;
 }

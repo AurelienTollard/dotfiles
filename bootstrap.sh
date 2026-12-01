@@ -1,15 +1,19 @@
 #!/usr/bin/env bash
 # One-line setup for a non-NixOS machine (standalone home-manager):
 #
-#   curl -fsSL https://raw.githubusercontent.com/AurelienTollard/dotfiles/nix/bootstrap.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/AurelienTollard/dotfiles/bootstrap.sh | bash
+#
+# Terminal-only machine (build VM, server):
+#
+#   curl -fsSL https://raw.githubusercontent.com/AurelienTollard/dotfiles/bootstrap.sh | CONFIG=aurelient@headless bash
 #
 # Override with env vars: CONFIG=aurelient@work BRANCH=nix DEST=~/nixos-config
 set -euo pipefail
 
 REPO="${REPO:-https://github.com/AurelienTollard/dotfiles.git}"
-BRANCH="${BRANCH:-nix}"
+BRANCH="${BRANCH:-main}"
 DEST="${DEST:-$HOME/nixos-config}"
-CONFIG="${CONFIG:-aurelient@work}"
+CONFIG="${CONFIG:?CONFIG must be set (e.g. CONFIG=aurelient@work)}"
 
 log() { printf '\n==> %s\n' "$*"; }
 fail() { printf 'Error: %s\n' "$*" >&2; exit 1; }

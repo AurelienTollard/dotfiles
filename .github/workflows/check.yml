@@ -19,6 +19,7 @@ jobs:
         run: |
           nix build -L --no-link \
             .#checks.x86_64-linux.home-work \
+            .#checks.x86_64-linux.home-headless \
             .#checks.x86_64-linux.vm
 
   # Activates the standalone home-manager config on the (non-NixOS) Ubuntu

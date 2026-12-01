@@ -66,9 +66,9 @@
           ];
         };
 
-      # Standalone home-manager for non-NixOS machines.
+      # Standalone home-manager for non-NixOS machines, exposed as "<user>@<name>".
       mkHome =
-        user: modules:
+        name: user: modules:
         home-manager.lib.homeManagerConfiguration {
           pkgs = import nixpkgs {
             inherit system overlays;
@@ -77,8 +77,13 @@
           extraSpecialArgs = {
             inherit inputs user;
             hostname = null;
+            homeConfig = "${user}@${name}";
           };
-          modules = [ ./users/${user}/home.nix ] ++ modules;
+          modules = [
+            ./users/${user}/home.nix
+            ./users/${user}/standalone.nix
+          ]
+          ++ modules;
         };
     in
     {
@@ -96,12 +101,16 @@
         desktop = mkHost "desktop" "aurelient"; # main desktop, NVIDIA RTX 3060
       };
 
-      homeConfigurations."aurelient@work" = mkHome "aurelient" [ ./users/aurelient/work.nix ];
+      homeConfigurations = {
+        "aurelient@work" = mkHome "work" "aurelient" [ ./users/aurelient/work.nix ]; # work laptop, GUI
+        "aurelient@headless" = mkHome "headless" "aurelient" [ ]; # build VMs/servers, CLI only
+      };
 
       # What CI builds. book6 is left out until the sc200pc input is on GitHub.
       checks.${system} = {
         vm = self.nixosConfigurations.vm.config.system.build.toplevel;
         home-work = self.homeConfigurations."aurelient@work".activationPackage;
+        home-headless = self.homeConfigurations."aurelient@headless".activationPackage;
       };
 
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;

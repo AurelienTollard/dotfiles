@@ -7,6 +7,7 @@ NixOS + home-manager configuration.
 | Galaxy Book6 Pro laptop | NixOS                          | `nixosConfigurations.book6`                                                 |
 | Desktop (RTX 3060)      | NixOS                          | `nixosConfigurations.desktop`                                               |
 | Work laptop             | Linux, standalone home-manager | `homeConfigurations."aurelient@work"`                                       |
+| Build VM / server       | Linux, standalone home-manager | `homeConfigurations."aurelient@headless"` (CLI only, no GUI apps)           |
 | Test VM                 | NixOS (QEMU)                   | `nixosConfigurations.vm`                                                    |
 
 ## Layout
@@ -20,7 +21,8 @@ NixOS + home-manager configuration.
 | `modules/home/apps/`     | GUI apps for any Linux desktop (Zed, Alacritty, Chrome, Obsidian…)              |
 | `modules/home/desktop/`  | NixOS-only niri + DankMaterialShell desktop, theme, audio, Syncthing            |
 | `users/<user>/home.nix`  | home-manager base (imports `core`)                                              |
-| `users/<user>/work.nix`  | Work-laptop additions (`apps` + non-NixOS bits)                                 |
+| `users/<user>/standalone.nix` | Non-NixOS bits shared by every `homeConfigurations` entry (`hms`, genericLinux) |
+| `users/<user>/work.nix`  | Work-laptop additions (`apps`, 1Password, docker CLI)                           |
 | `users/<user>/nixos.nix` | System account                                                                  |
 | `dotfiles/`              | Raw app config, linked **live** into `~/.config`                                |
 | `secrets/`               | sops-encrypted secrets                                                          |
@@ -45,7 +47,7 @@ Simpler configs are written in Nix instead (`programs.git`, fish aliases, …).
 
 ```sh
 nh os switch            # NixOS: build, show diff, switch
-hms                     # work laptop: home-manager switch
+hms                     # non-NixOS: home-manager switch
 nh os test              # activate without adding a boot entry
 nix flake update        # bump inputs (CI also opens a weekly PR)
 nix fmt                 # format all .nix files
@@ -53,7 +55,7 @@ nix fmt                 # format all .nix files
 
 Sync between machines = `git pull` + switch. Everyone uses the same `flake.lock`,
 so package versions match everywhere. CI (`.github/workflows/check.yml`) builds
-`vm` and `aurelient@work` on every push.
+`vm`, `aurelient@work` and `aurelient@headless` on every push.
 
 ## New machine in one line
 
@@ -64,6 +66,14 @@ curl -fsSL https://raw.githubusercontent.com/AurelienTollard/dotfiles/nix/bootst
 ```
 
 Installs Nix, clones this repo to `~/nixos-config`, activates `aurelient@work`.
+
+**Non-NixOS, terminal only (build VM, server):**
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/AurelienTollard/dotfiles/nix/bootstrap.sh | CONFIG=aurelient@headless bash
+```
+
+Same, but only `modules/home/core` (fish, git, nvim, dev tools); no GUI apps or fonts.
 
 **Fresh NixOS install over SSH** (target booted on any NixOS ISO with root SSH access; **wipes the disk**):
 

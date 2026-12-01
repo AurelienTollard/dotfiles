@@ -2,8 +2,6 @@
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
-    cargo
-    pnpm
     nixd
     nil
     sops # edit secrets/: sops secrets/secrets.yaml
