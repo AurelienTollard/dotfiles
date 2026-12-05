@@ -54,6 +54,9 @@ in
         default = "simple";
         autoSetupRemote = true;
       };
+      pull = {
+      	rebase = true;
+      };
     };
     # Work identity for repos hosted on the company forge (rendered from sops;
     # git skips it until it exists).

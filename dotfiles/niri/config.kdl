@@ -660,3 +660,6 @@ include "dms/outputs.kdl"
 include "dms/cursor.kdl"
 include "dms/colors.kdl"
 include "dms/layout.kdl"
+
+// Per-host overrides (monitors etc.), linked by home-manager; absent on hosts without one.
+include optional=true "../niri-host.kdl"

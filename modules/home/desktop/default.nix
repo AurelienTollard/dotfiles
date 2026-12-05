@@ -3,9 +3,12 @@
   config,
   lib,
   pkgs,
+  hostname,
   ...
 }:
 let
+  hostNiri = "niri/hosts/${hostname}.kdl";
+
   # DMS keeps the wallpaper in its runtime state, not in dotfiles/dms.
   # Point it at the managed wallpaper (see modules/home/apps/wallpaper.nix) when
   # it has none or its file is gone, so one picked in DMS's UI is left alone.
@@ -40,4 +43,9 @@ in
   home.activation.dmsWallpaper = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
     run ${setDmsWallpaper}
   '';
+  # Per-host niri overrides (monitor layout), included last by niri/config.kdl.
+  # Lives outside ~/.config/niri because that dir is the live-linked repo folder.
+  xdg.configFile."niri-host.kdl" = lib.mkIf (builtins.pathExists ../../../dotfiles/${hostNiri}) {
+    source = config.lib.file.mkOutOfStoreSymlink "${config.dotfiles.repoPath}/dotfiles/${hostNiri}";
+  };
 }

@@ -1,0 +1,22 @@
+// Desktop-only outputs. Linked to ~/.config/niri-host.kdl on the "desktop"
+// host only (see modules/home/desktop/default.nix), and included after
+// dms/outputs.kdl so it wins over anything DMS generates.
+// Outputs are matched by make/model/serial so connector renames don't matter.
+
+// Main: Samsung Odyssey G7, 1440p @ 240 Hz.
+output "Samsung Electric Company LC27G7xT H4ZT600094" {
+    mode "2560x1440@239.958"
+    scale 1
+    position x=0 y=0
+    focus-at-startup
+}
+
+// Secondary: rotated to portrait, right of the G7,
+// vertically centered on it ((1440 - 1920) / 2 = -240).
+// If the picture is upside down, switch "270" to "90".
+output "Samsung Electric Company LF27T35 H1AK500000" {
+    mode "1920x1080@60.000"
+    scale 1
+    transform "270"
+    position x=2560 y=-240
+}
