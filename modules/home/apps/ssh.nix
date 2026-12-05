@@ -6,10 +6,10 @@
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
-    matchBlocks."*" = {
-      identityAgent = "${config.home.homeDirectory}/.1password/agent.sock";
+    settings."*" = {
+      IdentityAgent = "${config.home.homeDirectory}/.1password/agent.sock";
       # Pinned GitHub host key, so the first clone/push doesn't prompt.
-      userKnownHostsFile = "~/.ssh/known_hosts ~/.ssh/known_hosts_pinned";
+      UserKnownHostsFile = "~/.ssh/known_hosts ~/.ssh/known_hosts_pinned";
     };
   };
 
