@@ -9,6 +9,7 @@
     ./notes.nix
     ./media.nix
     ./ssh.nix
+    ./wallpaper.nix
   ];
 
   # pkgs.claude-desktop comes from the claude-desktop overlay (see flake.nix).

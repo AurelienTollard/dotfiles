@@ -4,6 +4,7 @@
     ./locale.nix
     ./networking.nix
     ./tooling.nix
+    ./disks.nix
     ./1password.nix
     ./shell.nix
     ./power.nix

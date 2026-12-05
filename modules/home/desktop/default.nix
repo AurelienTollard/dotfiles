@@ -1,5 +1,28 @@
 # NixOS niri + DankMaterialShell desktop (pairs with modules/nixos/desktop/niri.nix).
 {
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  # DMS keeps the wallpaper in its runtime state, not in dotfiles/dms.
+  # Point it at the managed wallpaper (see modules/home/apps/wallpaper.nix) when
+  # it has none or its file is gone, so one picked in DMS's UI is left alone.
+  setDmsWallpaper = pkgs.writeShellScript "set-dms-wallpaper" ''
+    state="${config.xdg.stateHome}/DankMaterialShell/session.json"
+    current=$(${lib.getExe pkgs.jq} -r '.wallpaperPath // ""' "$state" 2>/dev/null || true)
+    if [ -n "$current" ] && [ -e "$current" ]; then
+      exit 0
+    fi
+    mkdir -p "$(dirname "$state")"
+    [ -s "$state" ] || echo '{}' > "$state"
+    tmp=$(mktemp)
+    ${lib.getExe pkgs.jq} --arg p "${config.wallpaper.path}" '.wallpaperPath = $p' "$state" > "$tmp"
+    mv "$tmp" "$state"
+  '';
+in
+{
   imports = [
     ./theme.nix
     ./audio.nix
@@ -13,4 +36,8 @@
     DankMaterialShell = "dms"; # DMS reads both names
     dms = "dms";
   };
+
+  home.activation.dmsWallpaper = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    run ${setDmsWallpaper}
+  '';
 }
