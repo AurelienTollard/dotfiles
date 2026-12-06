@@ -8,6 +8,7 @@
     ./files.nix
     ./notes.nix
     ./media.nix
+    ./discord.nix
     ./ssh.nix
     ./wallpaper.nix
   ];
@@ -16,7 +17,6 @@
   home.packages = [
     pkgs.claude-desktop
     pkgs.signal-desktop
-    pkgs.discord
     pkgs.nerd-fonts.jetbrains-mono
   ];
   fonts.fontconfig.enable = true;
