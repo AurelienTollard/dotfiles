@@ -29,6 +29,11 @@
     # "failed to inherit capabilities" when used as a launch option.
     programs.gamescope.enable = true;
 
-    environment.systemPackages = [ pkgs.mangohud ];
+    # Heroic: Epic/GOG/Amazon launcher, also runs other Windows launchers
+    # (e.g. the EA app) as sideloaded games under Proton-GE from its Wine Manager.
+    environment.systemPackages = [
+      pkgs.mangohud
+      pkgs.heroic
+    ];
   };
 }

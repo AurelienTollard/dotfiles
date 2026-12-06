@@ -3,7 +3,20 @@
 output "eDP-1" {
     mode "2880x1800@120.000"
     scale 1.75
-    position x=0 y=0
+    position x=0 y=240
     variable-refresh-rate on-demand=true
+}
+
+output "DP-5" {
+    mode "2560x1440@239.958"
+    scale 1
+    position x=0 y=240
+}
+
+output "HDMI-A-5" {
+    mode "1920x1080@60.000"
+    scale 1
+    transform "270"
+    position x=2560 y=0
 }
 

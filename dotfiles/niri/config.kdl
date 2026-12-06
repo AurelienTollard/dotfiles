@@ -662,4 +662,5 @@ include "dms/colors.kdl"
 include "dms/layout.kdl"
 
 // Per-host overrides (monitors etc.), linked by home-manager; absent on hosts without one.
-include optional=true "../niri-host.kdl"
+// Must be a ~ path: "../" resolves through the ~/.config/niri symlink into the repo.
+include optional=true "~/.config/niri-host.kdl"
