@@ -1,10 +1,36 @@
 # fish + prompt + terminal tools (-> ~/.config/fish, starship, zellij, lazygit).
-{ pkgs, ... }:
+#
+# Every KEY=value in secrets/env.env (sops-encrypted dotenv) is exported into fish.
+# Add or edit vars with: sops secrets/env.env
 {
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  envFile = ../../../secrets/env.env;
+  hasEnv = builtins.pathExists envFile;
+in
+{
+  sops.secrets.env = lib.mkIf hasEnv {
+    sopsFile = envFile;
+    format = "dotenv";
+    key = ""; # whole file
+  };
+
   programs.fish = {
     enable = true;
     interactiveShellInit = ''
       set -g fish_greeting
+    ''
+    + lib.optionalString hasEnv ''
+      if test -r ${config.sops.secrets.env.path}
+        for line in (string match -rv '^\s*(#|$)' < ${config.sops.secrets.env.path})
+          set -l kv (string split -m1 = -- $line)
+          set -gx $kv[1] $kv[2]
+        end
+      end
     '';
     shellAliases = {
       c = "clear";

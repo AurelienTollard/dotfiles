@@ -12,7 +12,7 @@ creation_rules:
       - age:
           - *aurelient
           # - *work
-  - path_regex: secrets/[^/]+\.yaml$
+  - path_regex: secrets/[^/]+\.(yaml|env)$
     key_groups:
       - age:
           - *aurelient
