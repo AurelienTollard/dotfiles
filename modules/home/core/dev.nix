@@ -7,6 +7,7 @@
     sops # edit secrets/: sops secrets/secrets.yaml
     age
     lazydocker
+    opencode
     time # GNU time: `command time -v <cmd>` for peak RSS, CPU, page faults
   ];
 

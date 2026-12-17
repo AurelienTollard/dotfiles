@@ -16,6 +16,8 @@
   # pkgs.claude-desktop comes from the claude-desktop overlay (see flake.nix).
   home.packages = [
     pkgs.claude-desktop
+    pkgs.t3code
+    pkgs.opencode-desktop
     pkgs.nerd-fonts.jetbrains-mono
   ];
   fonts.fontconfig.enable = true;

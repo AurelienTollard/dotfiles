@@ -28,7 +28,13 @@ in
       if test -r ${config.sops.secrets.env.path}
         for line in (string match -rv '^\s*(#|$)' < ${config.sops.secrets.env.path})
           set -l kv (string split -m1 = -- $line)
-          set -gx $kv[1] $kv[2]
+          set -l key (string trim -- "$kv[1]")
+          set -l value (string trim -- "$kv[2]")
+          if string match -qr '^[A-Za-z_][A-Za-z0-9_]*$' -- "$key"
+            set -gx $key "$value"
+          else
+            echo "Skipping invalid environment variable name: $key" >&2
+          end
         end
       end
     '';
