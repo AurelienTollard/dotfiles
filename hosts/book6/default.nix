@@ -30,7 +30,7 @@
   ];
 
   # Galaxy Book6 Pro front camera (SC200PC sensor, ACPI SSLC2000, Intel IPU7).
-  hardware.sc200pc.enable = true;
+  hardware.sc200pc.enable = false;
 
   gaming.enable = true;
   docker.enable = true;

@@ -18,6 +18,7 @@
     pkgs.claude-desktop
     pkgs.t3code
     pkgs.opencode-desktop
+    pkgs.mistral-vibe
     pkgs.nerd-fonts.jetbrains-mono
   ];
   fonts.fontconfig.enable = true;
