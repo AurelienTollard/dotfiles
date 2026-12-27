@@ -19,7 +19,9 @@
     pkgs.t3code
     pkgs.opencode-desktop
     pkgs.mistral-vibe
+    pkgs.calibre
     pkgs.nerd-fonts.jetbrains-mono
+    pkgs.sonora
   ];
   fonts.fontconfig.enable = true;
 }

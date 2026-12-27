@@ -10,9 +10,16 @@
   imports = [
     ./hardware-configuration.nix
     inputs.sc200pc.nixosModules.default
+    inputs.owly.nixosModules.default
   ];
 
   networking.hostName = hostname;
+
+  # AirDrop over AWDL. This Intel card (8086:e340) is not individually listed
+  # in Owly's hardware table. Intel cards use exclusive mode: Wi-Fi disconnects
+  # while `owly radio up` is active and reconnects when the radio goes down.
+  services.owly.enable = true;
+  services.owly.settings.allow_untested = true;
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;

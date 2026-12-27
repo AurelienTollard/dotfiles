@@ -151,7 +151,12 @@
       "island": true,
       "dot": false,
       "islandCompactThickness": 38,
-      "islandSatelliteGap": 12
+      "islandSatelliteGap": 12,
+      "islandNotch": true,
+      "islandAlongOffset": 0,
+      "islandReserveThickness": 40,
+      "islandFloating": false,
+      "islandPlacement": "free"
     }
   ],
   "popupTransparency": 1,
@@ -259,5 +264,8 @@
         }
       ]
     }
-  ]
+  ],
+  "spotlightSectionViewModes": {
+    "apps": "list"
+  }
 }

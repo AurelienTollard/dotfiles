@@ -76,12 +76,33 @@
         "type": "github"
       }
     },
+    "owly": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796731777,
+        "narHash": "sha256-oIrg2etplQELHrjrbhMAisxArfWbd48cxX2L4E9jS6Y=",
+        "owner": "t4t5",
+        "repo": "owly",
+        "rev": "b611c3024924cf9fa20a048dfeaaafd3ce1e39c2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "t4t5",
+        "repo": "owly",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "claude-desktop": "claude-desktop",
         "disko": "disko",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
+        "owly": "owly",
         "sc200pc": "sc200pc",
         "sops-nix": "sops-nix"
       }
